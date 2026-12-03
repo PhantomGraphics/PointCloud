@@ -1,6 +1,6 @@
 #pragma once
 
-#include "../../CGLib/Math/Core/Vector3d.h"
+#include "PointAttributes.h"
 #include "../../CGLib/Math/Core/Box3d.h"
 #include <cstddef>
 #include <vector>
@@ -42,14 +42,11 @@ namespace Phantom
 			/// @brief Returns true if the point cloud has no points.
 			bool empty() const { return size() == 0; }
 
-			/// @brief Computes the axis-aligned bounding box from getPosition()/size().
-			/// Implemented once here (in terms of the interface above) so each concrete
+			/// @brief Computes the axis-aligned bounding box through a read-only positions view.
+			/// Implemented once here so each concrete
 			/// point cloud type doesn't need to repeat it.
 			Math::Box3df getBoundingBox() const {
-				auto bb = Math::Box3d<float>::createDegeneratedBox();
-				const size_t n = size();
-				for (size_t i = 0; i < n; ++i) bb.add(getPosition(i));
-				return bb;
+				return PointPositionsView{ getPositions() }.getBoundingBox();
 			}
 		};
 
@@ -58,13 +55,15 @@ namespace Phantom
 		/// algorithms (NormalEstimator, DownSampler, CurvatureEstimator, DensityEstimator,
 		/// DensityBasedFilter, SORFilter, RadiusOutlierFilter, PassThroughFilter, MLSSurface,
 		/// ...) consume any IPointCloud without each one needing an IPointCloud-specific
-		/// overload.
+		/// overload. The view overload reads input only; the consumer owns output construction.
+		template <typename PositionConsumer>
+		void feedPositions(PositionConsumer& consumer, PointPositionsView cloud) {
+			for (const auto& position : cloud.positions) consumer.add(position);
+		}
+
 		template <typename PositionConsumer>
 		void feedPositions(PositionConsumer& consumer, const IPointCloud& cloud) {
-			const size_t n = cloud.size();
-			for (size_t i = 0; i < n; ++i) {
-				consumer.add(cloud.getPosition(i));
-			}
+			feedPositions(consumer, PointPositionsView{ cloud.getPositions() });
 		}
 	}
 }

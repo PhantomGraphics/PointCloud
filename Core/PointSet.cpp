@@ -1,4 +1,5 @@
 #include "PointSet.h"
+#include "PointAttributes.h"
 
 #include <algorithm>
 #include <cmath>
@@ -7,11 +8,6 @@ using namespace Phantom::PC;
 using namespace Phantom::Math;
 
 namespace {
-
-	bool finite(const Vector3df& v)
-	{
-		return std::isfinite(v.x) && std::isfinite(v.y) && std::isfinite(v.z);
-	}
 
 	uint64_t fnv(uint64_t h, const void* data, size_t bytes)
 	{
@@ -27,21 +23,7 @@ namespace {
 
 std::string PointSet::validate() const
 {
-	const size_t n = positions.size();
-	if (colors.size() != n)
-		return "color count " + std::to_string(colors.size()) + " does not match point count " + std::to_string(n);
-	if (radii.size() != n)
-		return "radius count " + std::to_string(radii.size()) + " does not match point count " + std::to_string(n);
-	if (!normals.empty() && normals.size() != n)
-		return "normal count " + std::to_string(normals.size()) + " does not match point count " + std::to_string(n);
-	for (size_t i = 0; i < n; ++i) {
-		if (!finite(positions[i])) return "point " + std::to_string(i) + " has a non-finite coordinate";
-		if (!finite(colors[i])) return "point " + std::to_string(i) + " has a non-finite color";
-		if (!std::isfinite(radii[i]) || !(radii[i] > 0.0f))
-			return "point " + std::to_string(i) + " has an invalid radius (must be finite and > 0)";
-		if (!normals.empty() && !finite(normals[i])) return "point " + std::to_string(i) + " has a non-finite normal";
-	}
-	return {};
+	return PointAttributesView{ positions, colors, normals, {}, radii }.validate(true);
 }
 
 Box3df PointSet::bounds() const

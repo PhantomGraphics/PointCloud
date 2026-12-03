@@ -1,7 +1,7 @@
 #pragma once
 
 #include "IPointCloud.h"
-#include "PointCloudFileLoader.h"
+#include "PointAttributes.h"
 #include <utility>
 #include <vector>
 
@@ -11,7 +11,7 @@ namespace Phantom
 	{
 		/// @brief IPointCloud-compliant wrapper around PointCloudColoredData.
 		///
-		/// PointCloudColoredData (see PointCloudFileLoader.h) is the SoA container already
+		/// PointCloudColoredData (see PointAttributes.h) is the SoA container already
 		/// used by loadPointCloud()/savePointCloud() and most algorithms. ColoredPointCloud wraps one so
 		/// it can also be passed through APIs that accept `const IPointCloud&`, while still
 		/// keeping direct access to colors/normals/scalars via getData()/getColor()/etc.
@@ -32,9 +32,13 @@ namespace Phantom
 
 			const std::vector<Math::Vector3df>& getPositions() const override { return data.positions; }
 
-			void setPositions(std::vector<Math::Vector3df> positions) override { data.positions = std::move(positions); }
+			void setPositions(std::vector<Math::Vector3df> positions) override { trySetPositions(std::move(positions)); }
 
-			void addPosition(const Math::Vector3df& position) override { data.positions.push_back(position); }
+			void addPosition(const Math::Vector3df& position) override { tryAddPosition(position); }
+
+			/// Rejected updates leave every array unchanged. Legacy void methods discard the diagnostic.
+			bool trySetPositions(std::vector<Math::Vector3df> positions, std::string* error = nullptr) { return data.trySetPositions(std::move(positions), error); }
+			bool tryAddPosition(const Math::Vector3df& position, std::string* error = nullptr) { return data.tryAddPosition(position, error); }
 
 			void addColor(const Math::Vector3df& color) { data.colors.push_back(color); }
 			void addNormal(const Math::Vector3df& normal) { data.normals.push_back(normal); }
