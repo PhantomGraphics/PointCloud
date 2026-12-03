@@ -174,3 +174,50 @@ TEST(PointCloudFileLoaderTest, TxtRoundTripLeavesNormalsEmpty)
 
 	std::remove(filename.c_str());
 }
+
+TEST(PointCloudFileLoaderTest, OptionalAttributesAreAbsentOrComplete)
+{
+	PointCloudColoredData data;
+	EXPECT_FALSE(data.hasColors());
+	EXPECT_FALSE(data.hasNormals());
+	EXPECT_FALSE(data.hasScalars());
+	data.positions = { { 1, 2, 3 }, { 4, 5, 6 } };
+	EXPECT_TRUE(data.colors.empty()); // positions alone do not allocate attributes
+	EXPECT_TRUE(data.normals.empty());
+	EXPECT_TRUE(data.scalars.empty());
+	data.colors = { { .2f, .4f, .6f }, { .8f, 1, 0 } };
+	data.normals = { { 0, 0, 1 }, { 0, 1, 0 } };
+	data.scalars = { 7, 9 };
+	EXPECT_TRUE(data.hasColors());
+	EXPECT_TRUE(data.hasNormals());
+	EXPECT_TRUE(data.hasScalars());
+	data.colors.pop_back();
+	data.normals.push_back({ 1, 0, 0 });
+	data.scalars.clear();
+	// Legacy predicates report absence on mismatch; they do not validate or repair.
+	EXPECT_FALSE(data.hasColors());
+	EXPECT_FALSE(data.hasNormals());
+	EXPECT_FALSE(data.hasScalars());
+}
+
+TEST(PointCloudFileLoaderTest, TxtColorNormalizationDoesNotApplySrgbTransfer)
+{
+	const std::string filename = "PointCloudFileLoaderTest_color_contract.txt";
+	{
+		std::ofstream out(filename);
+		ASSERT_TRUE(out.is_open());
+		out << "1 2 3 0.5 0.25 1\n4 5 6 128 64 255\n";
+	}
+	PointCloudColoredData loaded;
+	std::string error;
+	ASSERT_TRUE(loadPointCloud(filename, loaded, error)) << error;
+	ASSERT_EQ(2u, loaded.colors.size());
+	EXPECT_FLOAT_EQ(.5f, loaded.colors[0].x);
+	EXPECT_FLOAT_EQ(.25f, loaded.colors[0].y);
+	EXPECT_FLOAT_EQ(128.f / 255.f, loaded.colors[1].x);
+	EXPECT_FLOAT_EQ(64.f / 255.f, loaded.colors[1].y);
+	EXPECT_FLOAT_EQ(1.f, loaded.colors[1].z);
+	EXPECT_TRUE(loaded.normals.empty());
+	EXPECT_TRUE(loaded.scalars.empty());
+	std::remove(filename.c_str());
+}
