@@ -6,6 +6,7 @@
 #include <cmath>
 #include <cstdint>
 #include <cstdio>
+#include <filesystem>
 #include <fstream>
 #include <vector>
 
@@ -171,6 +172,17 @@ TEST(GSPointCloudTest, ReadValidFile)
     EXPECT_FLOAT_EQ(0.0f, cloud.points[0].x);
     EXPECT_FLOAT_EQ(1.1f, cloud.points[1].y);
 
+    std::remove(filename.c_str());
+}
+
+TEST(GSPointCloudTest, RejectsTruncatedVertexData)
+{
+    const std::string filename = "GSPointCloudTest_truncated.ply";
+    writeGSPLY(filename, false, 2);
+    std::filesystem::resize_file(filename, std::filesystem::file_size(filename) - 1);
+
+    GSPointCloud cloud;
+    EXPECT_FALSE(cloud.readFromFile(filename));
     std::remove(filename.c_str());
 }
 

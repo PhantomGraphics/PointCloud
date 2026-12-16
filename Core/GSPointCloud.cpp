@@ -5,11 +5,12 @@
 #include <cstring>
 #include <filesystem>
 #include <fstream>
-#include <sstream>
+#include <array>
 #include <unordered_map>
 #include <vector>
 
 #include "GSPointCloud.h"
+#include "CGLib/File/Core/PlyStream.h"
 
 using namespace Phantom::PointCloud;
 
@@ -24,91 +25,66 @@ static std::uint64_t nextGeneration()
     return counter.fetch_add(1, std::memory_order_relaxed) + 1;
 }
 
-struct PropertyDef {
-    std::string type;
-    std::string name;
-};
-
-struct ElementDef {
-    std::string name;
-    size_t count = 0;
-    std::vector<PropertyDef> properties;
-};
-
-static bool parseHeader(std::istream& file, std::vector<ElementDef>& elements)
-{
-    std::string line;
-    if (!std::getline(file, line)) return false;
-    if (!line.empty() && line.back() == '\r') line.pop_back();
-    if (line != "ply") return false;
-
-    ElementDef* cur = nullptr;
-    while (std::getline(file, line)) {
-        if (!line.empty() && line.back() == '\r') line.pop_back();
-        if (line == "end_header") return true;
-
-        std::istringstream iss(line);
-        std::string token;
-        iss >> token;
-
-        if (token == "element") {
-            elements.emplace_back();
-            cur = &elements.back();
-            iss >> cur->name >> cur->count;
-        } else if (token == "property" && cur) {
-            PropertyDef pd;
-            iss >> pd.type >> pd.name;
-            cur->properties.push_back(std::move(pd));
-        }
-    }
-    return false;
-}
+using Phantom::File::PLYType;
+using Phantom::File::PlyElement;
+using Phantom::File::PlyHeader;
+using Phantom::File::PlyRow;
+using Phantom::File::readPlyRows;
 
 static float lerpf(float a, float b, float t) { return a + (b - a) * t; }
 
 static constexpr float kSqrt2 = 1.41421356237f;
 
 static bool readCompressed(std::istream& file,
-                           const std::vector<ElementDef>& elements,
+                           const PlyHeader& header,
                            std::vector<GSPoint>& out)
 {
-    const ElementDef* chunkElem  = nullptr;
-    const ElementDef* vertexElem = nullptr;
-    for (const auto& e : elements) {
+    const PlyElement* chunkElem  = nullptr;
+    const PlyElement* vertexElem = nullptr;
+    for (const auto& e : header.elements) {
         if      (e.name == "chunk")  chunkElem  = &e;
         else if (e.name == "vertex") vertexElem = &e;
     }
     if (!chunkElem || !vertexElem) return false;
 
-    const size_t chunkStride  = chunkElem->properties.size();
+    const size_t chunkStride  = chunkElem->fields.size();
     const size_t vertexCount  = vertexElem->count;
 
     std::unordered_map<std::string, size_t> chunkProp;
     for (size_t i = 0; i < chunkStride; ++i)
-        chunkProp[chunkElem->properties[i].name] = i;
+        chunkProp[chunkElem->fields[i].name] = i;
 
-    std::vector<float>    chunkBuf;
-    std::vector<uint32_t> vertexBuf;
+    if (vertexCount / 256 + (vertexCount % 256 != 0) > chunkElem->count) return false;
 
-    // Read elements in file (header) order
-    for (const auto& e : elements) {
-        if (e.name == "chunk") {
-            const size_t n = e.count * chunkStride;
-            chunkBuf.resize(n);
-            file.read(reinterpret_cast<char*>(chunkBuf.data()),
-                      static_cast<std::streamsize>(n * sizeof(float)));
-            if (!file) return false;
-        } else if (e.name == "vertex") {
-            const size_t n = e.count * 4; // packed_position/rotation/scale/color
-            vertexBuf.resize(n);
-            file.read(reinterpret_cast<char*>(vertexBuf.data()),
-                      static_cast<std::streamsize>(n * sizeof(uint32_t)));
-            if (!file) return false;
-        } else if (e.name == "sh") {
-            // SH coefficients are not used; skip (all properties are uchar)
-            const auto shBytes = static_cast<std::streamoff>(
-                e.count * e.properties.size());
-            file.seekg(shBytes, std::ios::cur);
+    constexpr std::array packedNames{"packed_position", "packed_rotation", "packed_scale", "packed_color"};
+    std::array<size_t, packedNames.size()> packedIndices{};
+    for (size_t i = 0; i < packedNames.size(); ++i) {
+        const auto field = std::find_if(vertexElem->fields.begin(), vertexElem->fields.end(),
+            [&](const auto& item) { return item.name == packedNames[i]; });
+        if (field == vertexElem->fields.end() || field->countType || field->type != PLYType::UINT) return false;
+        packedIndices[i] = static_cast<size_t>(field - vertexElem->fields.begin());
+    }
+    if (std::any_of(chunkElem->fields.begin(), chunkElem->fields.end(),
+        [](const auto& field) { return field.countType.has_value(); })) return false;
+
+    std::vector<float> chunkBuf;
+    std::vector<std::array<uint32_t, packedNames.size()>> vertexBuf;
+
+    for (const auto& element : header.elements) {
+        if (&element == chunkElem) {
+            if (!readPlyRows(file, header.encoding, element, [&](const PlyRow& row) {
+                for (const auto value : row.scalars) chunkBuf.push_back(static_cast<float>(value));
+                return true;
+            })) return false;
+        } else if (&element == vertexElem) {
+            if (!readPlyRows(file, header.encoding, element, [&](const PlyRow& row) {
+                auto& packed = vertexBuf.emplace_back();
+                for (size_t i = 0; i < packed.size(); ++i)
+                    packed[i] = static_cast<uint32_t>(row.scalars[packedIndices[i]]);
+                return true;
+            })) return false;
+        } else if (!readPlyRows(file, header.encoding, element)) {
+            return false;
         }
     }
 
@@ -118,14 +94,14 @@ static bool readCompressed(std::istream& file,
         return chunkBuf[ci * chunkStride + it->second];
     };
 
-    out.reserve(vertexCount);
+    out.reserve(vertexBuf.size());
 
     for (size_t i = 0; i < vertexCount; ++i) {
         const size_t   ci = i / 256;
-        const uint32_t pp = vertexBuf[i * 4 + 0];
-        const uint32_t pr = vertexBuf[i * 4 + 1];
-        const uint32_t ps = vertexBuf[i * 4 + 2];
-        const uint32_t pc = vertexBuf[i * 4 + 3];
+        const uint32_t pp = vertexBuf[i][0];
+        const uint32_t pr = vertexBuf[i][1];
+        const uint32_t ps = vertexBuf[i][2];
+        const uint32_t pc = vertexBuf[i][3];
 
         GSPoint g{};
 
@@ -192,22 +168,20 @@ static int shDegreeFromRestCount(size_t restProps)
 }
 
 static bool readStandard(std::istream& file,
-                         const std::vector<ElementDef>& elements,
+                         const PlyHeader& header,
                          std::vector<GSPoint>& out,
                          int& outShDegree,
                          std::vector<float>& outShRest)
 {
-    const ElementDef* vertexElem = nullptr;
-    for (const auto& e : elements) {
+    const PlyElement* vertexElem = nullptr;
+    for (const auto& e : header.elements) {
         if (e.name == "vertex") { vertexElem = &e; break; }
     }
     if (!vertexElem) return false;
 
-    const size_t vertexCount = vertexElem->count;
-
     std::unordered_map<std::string, size_t> propIndex;
-    for (size_t i = 0; i < vertexElem->properties.size(); ++i)
-        propIndex[vertexElem->properties[i].name] = i;
+    for (size_t i = 0; i < vertexElem->fields.size(); ++i)
+        if (!vertexElem->fields[i].countType) propIndex[vertexElem->fields[i].name] = i;
 
     // Collect f_rest_* properties in numeric order.
     std::vector<size_t> restIdx;
@@ -230,22 +204,18 @@ static bool readStandard(std::istream& file,
     for (const char* p : kRequired)
         if (!propIndex.count(p)) return false;
 
-    const size_t stride = vertexElem->properties.size();
-    std::vector<float> buffer(stride);
-    out.reserve(vertexCount);
-    if (restPerPoint) outShRest.reserve(vertexCount * restPerPoint);
+    for (const auto& element : header.elements) {
+        if (&element == vertexElem) break;
+        if (!readPlyRows(file, header.encoding, element)) return false;
+    }
 
-    auto get = [&](const char* name) -> float {
-        const auto it = propIndex.find(name);
-        return it != propIndex.end() ? buffer[it->second] : 0.0f;
-    };
-
-    for (size_t i = 0; i < vertexCount; ++i) {
-        file.read(reinterpret_cast<char*>(buffer.data()),
-                  static_cast<std::streamsize>(stride * sizeof(float)));
-
+    return readPlyRows(file, header.encoding, *vertexElem, [&](const PlyRow& row) {
+        const auto get = [&](const char* name) {
+            const auto it = propIndex.find(name);
+            return it != propIndex.end() ? static_cast<float>(row.scalars[it->second]) : 0.0f;
+        };
         for (size_t k = 0; k < restPerPoint; ++k)
-            outShRest.push_back(buffer[restIdx[k]]);
+            outShRest.push_back(static_cast<float>(row.scalars[restIdx[k]]));
 
         GSPoint g{};
         g.x = get("x");
@@ -268,8 +238,8 @@ static bool readStandard(std::istream& file,
         g.rot[2]   = get("rot_2");
         g.rot[3]   = get("rot_3");
         out.push_back(g);
-    }
-    return true;
+        return true;
+    });
 }
 
 // .splat (antimatter15-style flat binary) layout: 32 bytes per splat.
@@ -345,17 +315,17 @@ bool GSPointCloud::readFromFile(const std::string& filename)
     if (ext == ".splat") {
         if (!readSplatFile(file, result)) return false;
     } else {
-        std::vector<ElementDef> elements;
-        if (!parseHeader(file, elements) || elements.empty()) return false;
+        PlyHeader header;
+        if (!Phantom::File::readPlyHeader(file, header)) return false;
 
         bool compressed = false;
-        for (const auto& e : elements)
+        for (const auto& e : header.elements)
             if (e.name == "chunk") { compressed = true; break; }
 
         if (compressed) {
-            if (!readCompressed(file, elements, result)) return false;
+            if (!readCompressed(file, header, result)) return false;
         } else {
-            if (!readStandard(file, elements, result, shDeg, shRestData)) return false;
+            if (!readStandard(file, header, result, shDeg, shRestData)) return false;
         }
     }
 

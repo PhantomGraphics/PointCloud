@@ -55,13 +55,14 @@ include(PhantomVulkanApp)
 phantom_add_math_core()
 phantom_add_space_core()
 phantom_add_numerics_core()
+phantom_add_file_core()
 
 file(GLOB POINTCLOUD_SOURCES ${POINTCLOUD_ROOT}/Core/*.cpp)
 list(FILTER POINTCLOUD_SOURCES EXCLUDE REGEX "pch\\.cpp$")
 
 add_library(PointCloudCore STATIC ${POINTCLOUD_SOURCES})
 target_include_directories(PointCloudCore PRIVATE ${REPO_ROOT})
-target_link_libraries(PointCloudCore PUBLIC MathCore SpaceCore NumericsCore)
+target_link_libraries(PointCloudCore PUBLIC MathCore SpaceCore NumericsCore PRIVATE FileCore)
 
 find_package(OpenMP)
 if(OpenMP_CXX_FOUND)

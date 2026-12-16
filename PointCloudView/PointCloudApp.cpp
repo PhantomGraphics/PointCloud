@@ -4,7 +4,10 @@
 #include "GSPointPresenter.h"
 
 #include "../Core/GSPointCloud.h"
+#include "CGLib/File/Core/PlyStream.h"
 
+#include <algorithm>
+#include <array>
 #include <cfloat>
 #include <filesystem>
 #include <fstream>
@@ -14,23 +17,21 @@ namespace Phantom::VPC {
 
 namespace {
 
-bool isGaussianSplatPly(const std::filesystem::path& filename) {
-    std::ifstream ifs(filename);
-    if (!ifs.is_open()) return false;
+bool isGaussianSplatPly(const std::filesystem::path& filename)
+{
+    std::ifstream stream(filename, std::ios::binary);
+    File::PlyHeader header;
+    if (!stream || !File::readPlyHeader(stream, header)) return false;
 
-    bool hasFdc = false, hasOpacity = false, hasScale = false, hasRot = false;
-    std::string line;
-    int guard = 0;
-    while (std::getline(ifs, line) && guard++ < 512) {
-        if (line.find("property") != std::string::npos) {
-            if (line.find("f_dc_0")  != std::string::npos) hasFdc     = true;
-            if (line.find("opacity") != std::string::npos) hasOpacity = true;
-            if (line.find("scale_0") != std::string::npos) hasScale   = true;
-            if (line.find("rot_0")   != std::string::npos) hasRot     = true;
-        }
-        if (line == "end_header") break;
-    }
-    return hasFdc && hasOpacity && hasScale && hasRot;
+    const auto vertex = std::find_if(header.elements.begin(), header.elements.end(),
+        [](const File::PlyElement& element) { return element.name == "vertex"; });
+    if (vertex == header.elements.end()) return false;
+
+    constexpr std::array required{"f_dc_0", "opacity", "scale_0", "rot_0"};
+    return std::all_of(required.begin(), required.end(), [&](const char* name) {
+        return std::any_of(vertex->fields.begin(), vertex->fields.end(),
+            [&](const File::PlyField& field) { return !field.countType && field.name == name; });
+    });
 }
 
 } // namespace
