@@ -302,17 +302,22 @@ static bool readSplatFile(std::istream& file, std::vector<GSPoint>& out)
 
 bool GSPointCloud::readFromFile(const std::string& filename)
 {
-    std::ifstream file(filename, std::ios::binary);
+    return readFromPath(filename);
+}
+
+bool GSPointCloud::readFromPath(const std::filesystem::path& path)
+{
+    std::ifstream file(path, std::ios::binary);
     if (!file) return false;
 
-    std::string ext = std::filesystem::path(filename).extension().string();
+    auto ext = path.extension().u8string();
     std::transform(ext.begin(), ext.end(), ext.begin(),
                    [](unsigned char c) { return static_cast<char>(std::tolower(c)); });
 
     std::vector<GSPoint> result;
     int shDeg = 0;
     std::vector<float> shRestData;
-    if (ext == ".splat") {
+    if (ext == u8".splat") {
         if (!readSplatFile(file, result)) return false;
     } else {
         PlyHeader header;

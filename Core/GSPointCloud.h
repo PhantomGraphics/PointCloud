@@ -2,6 +2,7 @@
 #include "GSPoint.h"
 
 #include <cstdint>
+#include <filesystem>
 
 namespace Phantom
 {
@@ -42,6 +43,7 @@ namespace Phantom
             /// @param filename Path to the file to read.
             /// @return true on success, false on failure.
             bool readFromFile(const std::string& filename);
+            bool readFromPath(const std::filesystem::path& path);
         };
 
     }
