@@ -1,7 +1,7 @@
 #include "pch.h"
 
 // CPU reference generator for the PBVR3DExperimental mode (see
-// GSView/reference/GSParticleGenerator.h). Not on any render path; this test pins
+// PointCloudTest/Reference/GSParticleGenerator.h). Not on any render path; this test pins
 // the particle-count formula and the determinism guarantee that Phase 1 of
 // docs/todo/PLAN_gsview_gaussian_point_pbvr.md builds on.
 #include "GSParticleGenerator.h"

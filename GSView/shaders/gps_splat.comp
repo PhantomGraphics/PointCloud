@@ -8,7 +8,7 @@
 // A second atomicMin resolves exact depth ties deterministically without needing
 // shaderBufferInt64Atomics. See docs/todo/PLAN_gsview_gaussian_point_pbvr.md.
 // Colour is evaluated in LINEAR space (SH, 3DGS eval_sh) -- tone mapping / gamma
-// happen once at composite. The maths mirrors GSView/GaussianPointMath.cpp.
+// happen once at composite. The maths mirrors GaussianPoint/GaussianPointMath.cpp.
 
 layout(local_size_x = 64) in;
 

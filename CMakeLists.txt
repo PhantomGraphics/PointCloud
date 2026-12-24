@@ -71,6 +71,21 @@ endif()
 
 target_compile_options(PointCloudCore PRIVATE ${PHANTOM_WARN_FLAGS})
 
+# --- GaussianPointCore (GaussianPoint/) ---
+# CPU maths and the GPU-vs-oracle renderers / image metrics of the Gaussian-Point research paths.
+# Needs only GLM; linked by GSView and PointCloudTest.
+
+add_library(GaussianPointCore STATIC
+    ${POINTCLOUD_ROOT}/GaussianPoint/GaussianPointMath.cpp
+    ${POINTCLOUD_ROOT}/GaussianPoint/GaussianPointOracle.cpp
+)
+target_include_directories(GaussianPointCore PUBLIC
+    ${POINTCLOUD_ROOT}/GaussianPoint
+    ${CGLIB_ROOT}/ThirdParty/glm
+)
+target_compile_features(GaussianPointCore PUBLIC cxx_std_20)
+target_compile_options(GaussianPointCore PRIVATE ${PHANTOM_WARN_FLAGS})
+
 # --- PointCloudTest (GoogleTest) ---
 
 phantom_find_gtest()
@@ -85,14 +100,7 @@ if(PHANTOM_GTEST_FOUND)
         ${POINTCLOUDTEST_SOURCES}
         # CPU reference for the PBVR3DExperimental particle generation (not on any
         # render path -- see the file header). Pinned by GSParticleGeneratorTest.cpp.
-        ${POINTCLOUD_ROOT}/GSView/reference/GSParticleGenerator.cpp
-        # Pure CPU maths + coverage oracle for the Gaussian-Point research paths.
-        # Pinned by
-        # GaussianPointMathTest.cpp; will also back the GPU shaders later.
-        ${POINTCLOUD_ROOT}/GSView/GaussianPointMath.cpp
-        # CPU renderers + image metrics for GPU-vs-oracle verification (Phase 6).
-        # Pinned by GaussianPointOracleTest.cpp.
-        ${POINTCLOUD_ROOT}/GSView/GaussianPointOracle.cpp
+        ${POINTCLOUD_ROOT}/PointCloudTest/Reference/GSParticleGenerator.cpp
         # (EnsembleLodController, pinned by EnsembleLodControllerTest.cpp, is
         # header-only in CGLib/Graphics/ since 2026-09-24 -- nothing to compile.)
     )
@@ -101,12 +109,13 @@ if(PHANTOM_GTEST_FOUND)
         ${REPO_ROOT}
         ${POINTCLOUD_ROOT}/PointCloudTest
         ${POINTCLOUD_ROOT}/GSView
-        ${POINTCLOUD_ROOT}/GSView/reference
+        ${POINTCLOUD_ROOT}/PointCloudTest/Reference
         ${CGLIB_ROOT}/ThirdParty/glm
     )
 
     target_link_libraries(PointCloudTest PRIVATE
         PointCloudCore
+        GaussianPointCore
         GTest::gtest
         GTest::gtest_main
     )
@@ -212,8 +221,6 @@ add_executable(GSView
     ${POINTCLOUD_ROOT}/GSView/GSViewCommandDispatcher.cpp
     ${POINTCLOUD_ROOT}/GSView/GSViewRenderer.cpp
     ${POINTCLOUD_ROOT}/GSView/GaussianPointRenderer.cpp
-    ${POINTCLOUD_ROOT}/GSView/GaussianPointMath.cpp
-    ${POINTCLOUD_ROOT}/GSView/GaussianPointOracle.cpp
     ${POINTCLOUD_ROOT}/GSView/ui/GSViewPanel.cpp
     ${POINTCLOUD_ROOT}/GSView/ui/GSViewMenuBar.cpp
 )
@@ -224,6 +231,7 @@ target_include_directories(GSView PRIVATE
 )
 target_link_libraries(GSView PRIVATE
     PointCloudCore
+    GaussianPointCore
     PointRendererCore
     VkAppBaseCore
     VkRendererCore
