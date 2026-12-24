@@ -43,7 +43,7 @@ layout(std140, binding = 5) uniform Params {
 
 // pass: 0 = depth, 1 = colour, 2 = prepare. ensembleSeed identifies one
 // independent ensemble's RNG stream within this frame's dispatch sequence
-// (PLAN_pbvr_gps_ensemble_lod.md Phase 1); 0 reproduces the pre-Phase-1 stream
+// 0 reproduces the pre-Phase-1 stream
 // exactly (see the `pc.ensembleSeed != 0u` guard below).
 layout(push_constant) uniform PC { uint pass; uint ensembleSeed; } pc;
 
@@ -151,7 +151,7 @@ vec3 evalSH(uint id, vec3 dc, vec3 dir) {
     return max(result + 0.5, vec3(0.0));
 }
 
-// Variable-footprint points (docs/todo/PLAN_footprint_aware_density_calibration.md Phase 4):
+// Variable-footprint points:
 // write the s x s block of subpixels centred on `pixel` -- the cells whose centres lie in
 // [c - s/2, c + s/2) with c = pixel * sppSide, clipped to the image (GaussianPointOracle's
 // writeBlock). pass 0 = depth atomicMin, otherwise the colour tie-break. Returns whether any

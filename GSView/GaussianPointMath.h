@@ -2,7 +2,7 @@
 
 // -----------------------------------------------------------------------------
 // GaussianPointMath -- pure CPU maths for the Gaussian-Point / PBVR3D research
-// paths (docs/todo/PLAN_gsview_gaussian_point_pbvr.md, Phase 1).
+// paths (Phase 1).
 //
 // Everything here is a deterministic pure function with no Vulkan / renderer
 // dependency, so it can back both the CPU oracle (PointCloudTest) and, later,
@@ -120,7 +120,7 @@ double pixelDensityScale(double depth, double focalX, double focalY,
 
 // ---------------------------------------------------------------------------
 // Footprint-aware density calibration
-// (docs/todo/PLAN_footprint_aware_density_calibration.md Phase 1; derivation in
+// (derivation in
 //  docs/paper/NOTE_footprint_density_calibration.md)
 //
 // Unified count for splat i under view v, with points that each cover `a`

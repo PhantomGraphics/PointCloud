@@ -13,8 +13,7 @@ namespace Phantom::VPC {
 // invoked with a window already open.
 //
 // PointCloudView-local for now; promote a minimal slice to CGLib only once the
-// PhysicsView and PointCloudView contracts have settled
-// (docs/todo/PLAN_pointcloudview_gui_restructuring.md section 4).
+// PhysicsView and PointCloudView contracts have settled.
 class IEmbeddedPanel {
 public:
     virtual ~IEmbeddedPanel() = default;

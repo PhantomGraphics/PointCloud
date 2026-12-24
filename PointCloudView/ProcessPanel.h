@@ -13,8 +13,8 @@ namespace Phantom::VPC {
 
 // The "Processing" page: shows one algorithm panel at a time, selected from the
 // PointCloud menu. Panels are created lazily on first selection and kept for the
-// rest of the session so their parameters survive page/process switches
-// (docs/todo/PLAN_pointcloudview_gui_restructuring.md section 4). Panels hold no
+// rest of the session so their parameters survive page/process switches.
+// Panels hold no
 // raw pointer to a scene and no bulk point copy -- each Run resolves its target
 // from the active scene id.
 class ProcessPanel : public IEmbeddedPanel {

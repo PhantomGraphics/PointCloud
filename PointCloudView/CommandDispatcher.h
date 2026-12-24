@@ -16,8 +16,7 @@ public:
 
     // Share the GUI's active-scene id (renderer_.getActiveSceneIdPtr()) so a
     // scenario acts on whatever the GUI last selected and vice versa -- the two
-    // entry points no longer keep separate "current scene" state
-    // (docs/todo/PLAN_pointcloudview_gui_restructuring.md Phase 4).
+    // entry points no longer keep separate "current scene" state.
     void setActiveSceneIdRef(int* p) { pActiveSceneId_ = p; }
 
     // Called after any command that modifies the world; arg is the new active scene id.

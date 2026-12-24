@@ -2,7 +2,7 @@
 
 // -----------------------------------------------------------------------------
 // GaussianPointRenderer -- GPS-style screen-space Gaussian-Point renderer
-// (docs/todo/PLAN_gsview_gaussian_point_pbvr.md Phase 2, MVP).
+// (MVP).
 //
 // Per frame, entirely on the GPU, no CPU wait / vkDeviceWaitIdle:
 //   1. clear the per-subpixel depth/colour/stats buffers (vkCmdFillBuffer)
@@ -45,8 +45,7 @@ public:
     static constexpr uint32_t kMaxFrames = 2;
 
     // Which splat pass runs. Both feed the same depth/colour/accum buffers and
-    // the same resolve + composite, so the two paths are directly comparable
-    // (docs/todo/PLAN_gsview_gaussian_point_pbvr.md Phase 4).
+    // the same resolve + composite, so the two paths are directly comparable.
     //   GaussianPoint - GPS screen-space stochastic-opaque-point scatter.
     //   Pbvr3d        - object-space "3D Gaussian -> world particles" scatter.
     enum class Path { GaussianPoint, Pbvr3d };
@@ -74,7 +73,7 @@ public:
     //                     it, via gps_scan.comp's mode==3 setting work[4]=2).
     enum class Pbvr3dMethod { Proportional = 0, Extinction = 1, ViewConditioned = 2, Metropolis = 3, ViewConditionedGps2D = 4 };
 
-    // Ensemble LOD mode (docs/todo/PLAN_pbvr_gps_ensemble_lod.md Phase 1).
+    // Ensemble LOD mode.
     // An "ensemble" is one complete independent clear -> splat -> resolve pass,
     // folded into the progressive accumulator as one more independent sample set.
     //   Off      - exactly one ensemble per displayed frame (legacy behaviour, bit-identical RNG stream).
@@ -117,7 +116,7 @@ public:
         // up while under lodFrameBudgetLowMs, down once over lodFrameBudgetHighMs.
         float lodFrameBudgetLowMs  = 16.7f;
         float lodFrameBudgetHighMs = 33.3f;
-        // Pbvr3d-only, opt-in (docs/todo/PLAN_pbvr_gps_ensemble_lod.md Phase 4, default off
+        // Pbvr3d-only, opt-in (default off
         // = zero behaviour change). When true, a camera-only change (same data/params, only
         // the view matrix moved) reuses the last generated ensemble's world-space particle
         // bank instead of resampling it -- only reprojection + SH colour are redone. This

@@ -14,7 +14,7 @@ namespace Phantom {
 	namespace PC {
 
 		/// @brief A coloured point set with a radius per point, as used for point clouds treated as
-		/// scene material (docs/todo/PLAN_phantomstudio_pointcloud.md).
+		/// scene material.
 		///
 		/// Every attribute is a parallel array. Positions and radii are in the local space of the
 		/// owning object (a radius is a length, so a non-uniform scale turns a point into an

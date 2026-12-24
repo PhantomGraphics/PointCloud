@@ -12,8 +12,7 @@ class PointCloudRenderer;
 
 // The "Import / Export" page. Path input + file dialogs + last-result text.
 // The actual I/O is delegated to the PointCloudApp load/save callbacks; this
-// panel only builds the request and reports the outcome
-// (docs/todo/PLAN_pointcloudview_gui_restructuring.md section 4).
+// panel only builds the request and reports the outcome.
 class ImportExportPanel : public IEmbeddedPanel {
 public:
     using IoFn = std::function<bool(const std::string&, std::string&)>;

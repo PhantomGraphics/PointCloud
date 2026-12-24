@@ -21,7 +21,7 @@ namespace Phantom::PointCloud { struct GSPointCloud; }
 
 namespace Phantom::GSView {
 
-// Render paths (docs/todo/PLAN_gsview_gaussian_point_pbvr.md):
+// Render paths:
 //   SortBased          - legacy sorted point-sprite splatting.
 //   PBVR3DExperimental - object-space "3D Gaussian -> world-space particles" (Phase 4:
 //                        3 particle-isation methods, runs on the GaussianPoint pipeline).
@@ -78,7 +78,7 @@ public:
 	bool setEvaluationCamera(float theta, float phi, float distance);
 	// Orbit target (default origin). Lets evaluation scripts express an eye-fixed
 	// yaw (the eye stays put, the target swings around it) that the orbit angles
-	// alone cannot (docs/todo/PLAN_footprint_aware_density_calibration.md Phase 0).
+	// alone cannot.
 	bool setEvaluationCameraTarget(const glm::vec3& target);
 	// Camera up = -Y instead of +Y. 3DGS/COLMAP-trained scenes (train, bonsai, ...) use a
 	// Y-down world, so with the default +Y up they render rotated 180 degrees (sky at the

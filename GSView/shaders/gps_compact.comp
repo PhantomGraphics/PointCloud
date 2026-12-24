@@ -23,7 +23,7 @@ layout(std140, binding = 5) uniform Params {
 
 layout(push_constant) uniform PC { uint pass; } pc;
 #include "gps_sampling.glsl"
-// Variable-footprint points (docs/todo/PLAN_footprint_aware_density_calibration.md Phase 4):
+// Variable-footprint points:
 // write the s x s block of subpixels centred on `pixel` -- the cells whose centres lie in
 // [c - s/2, c + s/2) with c = pixel * sppSide, clipped to the image (GaussianPointOracle's
 // writeBlock). pass 0 = depth atomicMin, otherwise the colour tie-break. Returns whether any

@@ -37,8 +37,7 @@ public:
     int  getExitCode() const               { return exitCode_; }
 
     // Turns off reading/writing the interactive Control-layout ini so scenario
-    // and screenshot runs get a fixed, reproducible layout
-    // (docs/todo/PLAN_pointcloudview_gui_restructuring.md section 5).
+    // and screenshot runs get a fixed, reproducible layout.
     void disableInteractiveLayoutPersistence() { controlHost_.setLayoutFile({}); }
 
     // Capture mode (a --screenshot run or a scenario): pins the Control window

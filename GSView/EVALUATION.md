@@ -54,7 +54,7 @@ sequence and frame schedule; setting the seed alone does not rewind the clock.
 `scenarios/gaussian_point_seed.json` checks invalid inputs, the full uint32 range,
 and restoration of the deterministic generated count after switching seeds.
 
-## Pbvr3d particle-bank reuse speedup (PLAN_pbvr_gps_ensemble_lod.md Phase 4)
+## Pbvr3d particle-bank reuse speedup
 
 ```powershell
 .\run_bank_reuse_evaluation.ps1 -Configuration Release -SeedCount 8 -OutputDirectory C:\Dev\Crystal2024\scratch\bank-reuse
@@ -135,7 +135,7 @@ of the exe's link state. This affects every Vulkan app built with that macro
 GLSL-only change anywhere in this codebase could previously ship stale shaders
 without a full/clean rebuild.
 
-## GaussianPoint splat cost breakdown (PLAN_footprint_aware_density_calibration.md Phase 0)
+## GaussianPoint splat cost breakdown
 
 ```powershell
 python docs\paper\gps_pbvr_2026\footprint_phase0_cost_breakdown.py `

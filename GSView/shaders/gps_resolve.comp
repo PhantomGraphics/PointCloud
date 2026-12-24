@@ -28,7 +28,7 @@ layout(std140, binding = 5) uniform Params {
 } u;
 
 // Whether THIS resolve call restarts the progressive average. A frame can now
-// resolve several independent ensembles (PLAN_pbvr_gps_ensemble_lod.md Phase 1);
+// resolve several independent ensembles;
 // only the first ensemble of a freshly-reset slot may pass 1 here.
 layout(push_constant) uniform PC { uint resetAccum; } pc;
 

@@ -216,7 +216,7 @@ void GaussianPointRenderer::setParams(const Params& p)
     spp_ = static_cast<uint32_t>(params_.sppSide * params_.sppSide);
 
     // Keep the adaptive controller's config in sync with the same two knobs Manual
-    // uses directly (docs/todo/PLAN_pbvr_gps_ensemble_lod.md Phase 3) -- R cap and
+    // uses directly -- R cap and
     // convergence target -- plus the Adaptive-only time budget. Harmless to update
     // unconditionally: lodController_.advance() only reads this config when
     // lodMode == Adaptive, and setConfig() takes effect on the next advance() call.
@@ -465,7 +465,7 @@ void GaussianPointRenderer::update(const Phantom::VKG::VulkanContext& ctx,
     else
         budgetThin_ = previousBudgetThin;
 
-    // --- adaptive ensemble LOD (docs/todo/PLAN_pbvr_gps_ensemble_lod.md Phase 2) ---
+    // --- adaptive ensemble LOD ---
     // Runs once per displayed frame regardless of lodMode so dt tracking stays
     // continuous; only consumed by recordCompute() when lodMode == Adaptive.
     {
@@ -520,7 +520,7 @@ void GaussianPointRenderer::update(const Phantom::VKG::VulkanContext& ctx,
     // lodMode changes the RNG stream structure (ensembleSeed mixing turns on/off),
     // so it must restart accumulation. ensemblesPerFrame/targetEnsembles are
     // deliberately excluded: tuning the quality knobs should continue an
-    // existing history rather than discard it (PLAN_pbvr_gps_ensemble_lod.md Phase 2).
+    // existing history rather than discard it.
     mix(static_cast<std::uint64_t>(params_.lodMode));
     mixFloat(params_.background.x);
     mixFloat(params_.background.y);
@@ -609,7 +609,7 @@ void GaussianPointRenderer::recordCompute(VkCommandBuffer cmd, uint32_t frameInd
     ts(0, VK_PIPELINE_STAGE_TOP_OF_PIPE_BIT);
 
     // --- decide how many independent ensembles to dispatch this frame -------
-    // (docs/todo/PLAN_pbvr_gps_ensemble_lod.md Phase 1-2). Off always runs exactly
+    // Off always runs exactly
     // one and always uses ensembleSeed 0, reproducing the pre-Phase-1 renderer's
     // RNG stream bit-for-bit. Manual takes R/target straight from Params;
     // Adaptive takes them from lodController_ via the request update() computed
@@ -667,7 +667,7 @@ void GaussianPointRenderer::recordCompute(VkCommandBuffer cmd, uint32_t frameInd
     const uint32_t groups = std::min<uint32_t>((numSplats_ + 63u) / 64u, 65535u);
 
     // Pbvr3d particle-bank reuse (Phase 4, connected to ensemble-LOD iteration
-    // in slice 3, docs/todo/PLAN_pbvr_gps_ensemble_lod.md Phase 4). Eligibility
+    // in slice 3). Eligibility
     // (bankReuseEligible) no longer requires effectiveR == 1: a camera-only soft
     // reset can coincide with Manual/Adaptive requesting R > 1 ensembles this
     // frame (e.g. Manual with ensemblesPerFrame=4 while continuously dragging

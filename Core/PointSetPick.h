@@ -12,7 +12,7 @@
 namespace Phantom {
 	namespace PC {
 
-		/// @brief Screen-space picking of points (docs/todo/PLAN_phantomstudio_pointcloud.md Phase 3), on the CPU and without a GPU
+		/// @brief Screen-space picking of points, on the CPU and without a GPU
 		/// readback, so a headless session and the unit tests pick exactly like the viewport.
 		///
 		/// Camera convention: the same as the mesh element picking. `proj` already carries the Vulkan Y flip, so

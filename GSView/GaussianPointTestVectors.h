@@ -2,7 +2,7 @@
 
 // -----------------------------------------------------------------------------
 // Shared CPU/GPU test vectors for the Gaussian-Point maths
-// (docs/todo/PLAN_gsview_gaussian_point_pbvr.md, Phase 1, completion criterion
+// (Phase 1, completion criterion
 // "CPU/GPU 共通テストベクトルを JSON または固定配列で共有できる").
 //
 // Fixed C++ array rather than JSON: no parser dependency, and the same header

@@ -13,8 +13,8 @@ class World;
 
 // Typed point-cloud processing functions shared by the GUI panels and the
 // scenario CommandDispatcher, so both entry points produce byte-identical
-// geometry, colour, visibility and selection
-// (docs/todo/PLAN_pointcloudview_gui_restructuring.md Phase 4). Migrated one
+// geometry, colour, visibility and selection.
+// Migrated one
 // operation at a time.
 //
 // Every op operates on the scene `activeSceneId` in `world`, adds one or more

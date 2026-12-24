@@ -4,8 +4,7 @@
 
 // PBVR3DExperimental -- object-space "3D Gaussian -> world-space particles".
 // Same two-pass depth/colour scatter and the same depth/colour/accum buffers as
-// gps_splat.comp, so the two paths are directly comparable
-// (docs/todo/PLAN_gsview_gaussian_point_pbvr.md Phase 4).
+// gps_splat.comp, so the two paths are directly comparable.
 //
 // Particle count per Gaussian (ctrl2.w = method):
 //   0 Proportional    N ~ densityScale * sigmoid(o) * baseK           (view-independent)
@@ -17,8 +16,8 @@
 //                     independence-sampler Metropolis chain (uniform proposal over a
 //                     +/-3-sigma whitened cube, standard Metropolis acceptance against
 //                     the Gaussian's own density) instead of direct sampling --
-//                     literature-confirmed via kvs::CellByCellMetropolisSampling
-//                     (docs/todo/PLAN_pbvr_gps_ensemble_lod.md Phase 5). Always runs
+//                     literature-confirmed via kvs::CellByCellMetropolisSampling.
+// Always runs
 //                     through this shader's own per-splat loop (never gps_compact.comp;
 //                     see GaussianPointRenderer::setParams()'s compactPipeline force).
 // Positions are regenerated deterministically in both passes. Deterministic seed
@@ -52,7 +51,7 @@ layout(std140, binding = 5) uniform Params {
     vec4  camPos;
     uvec4 ctrl2;   // resetAccum, shDegree, tonemapMode, pbvr3dMethod
     vec4  p3;      // gamma, basePointsPerSplat, budgetThin, SH storage stride/channel
-    // Footprint calibration (docs/todo/PLAN_footprint_aware_density_calibration.md Phase 3):
+    // Footprint calibration:
     // x = level (0 none, 1 object zoom via p2.w, 2 per-splat depth, 3 per-splat footprint),
     // y = radial correction (C3+R, Extinction at level 3 only), z = splat-centre depth.
     uvec4 ctrl3;
@@ -61,7 +60,7 @@ layout(std140, binding = 5) uniform Params {
 
 // pass: 0 = depth, 1 = colour, 2 = prepare. ensembleSeed identifies one
 // independent ensemble's RNG stream within this frame's dispatch sequence
-// (PLAN_pbvr_gps_ensemble_lod.md Phase 1); 0 reproduces the pre-Phase-1 stream
+// 0 reproduces the pre-Phase-1 stream
 // exactly (see the `pc.ensembleSeed != 0u` guard below).
 layout(push_constant) uniform PC { uint pass; uint ensembleSeed; } pc;
 
@@ -263,7 +262,7 @@ void splatOne(uint id) {
         float spp   = float(u.dims.z);
         float gpsTarget = spp * TWO_PI * sqrt(det2d) * dilog(op) * dS * bthin;
         keepProb = (lambda > 0.5) ? clamp(gpsTarget / lambda, 0.0, 1.0) : 0.0;
-        // Footprint-calibration Phase 0 (docs/todo/PLAN_footprint_aware_density_calibration.md):
+        // Footprint-calibration Phase 0:
         // count splats whose candidate set is too small to reach the GPS target (keepProb
         // saturates at 1 and the splat is silently under-covered). Counted once per splat per
         // ensemble in the prepare pass, which every compactPipeline setting runs.
@@ -330,7 +329,7 @@ void splatOne(uint id) {
     uint pointSeed = rs.s;
 
     if (method == 3u) {
-        // Metropolis sampling (PLAN_pbvr_gps_ensemble_lod.md Phase 5, literature-confirmed
+        // Metropolis sampling (literature-confirmed
         // via kvs::CellByCellMetropolisSampling / CellByCellSampling::GridSampler). One
         // sequential independence-sampler chain per splat: uniform proposal over a
         // +/-kSigma cube in whitened (Cholesky) coordinates, accepted/rejected by the
@@ -447,7 +446,7 @@ void splatOne(uint id) {
 }
 
 // Reproject one bank entry under the CURRENT camera without resampling its
-// world-space position (docs/todo/PLAN_pbvr_gps_ensemble_lod.md Phase 4). Only
+// world-space position. Only
 // projection and SH colour (both view-dependent) are redone here; entry
 // existence/position was already decided when the bank was generated, so this
 // intentionally does not re-apply ViewConditioned's keepProb thinning -- that

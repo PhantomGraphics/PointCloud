@@ -95,7 +95,7 @@ cmake --build --preset windows-debug
 `PointCloudApp : VkAppBase` 直下。**`VPC` 名前空間**（コアライブラリの `Phantom::PC` とは別）。
 
 - `World`（`World.h`）— `PointCloudfScene` の集合を ID 管理する軽量な状態保持クラス（`addScene()`/`removeScene()`/`findById()`）。ポリゴンオーバーレイ（`PolygonMesh`）も `addPolygon()`/`clearPolygons()` で保持する。
-- **GUI 構造（2026-09-07、`docs/todo/PLAN_pointcloudview_gui_restructuring.md` Phase 1〜3）**: PhysicsView と同じ
+- **GUI 構造（2026-09-07）**: PhysicsView と同じ
   「メニューでページを選び、単一の "Control" ウィンドウに表示」方式へ再構築済み。
   - `ControlPanelHost : ::VKG::IUIPanel`（`ControlPanelHost.{h,cpp}`）— 唯一の "Control" ウィンドウ。
     `ControlPage`（`Scenes`/`Rendering`/`Processing`/`ImportExport`/`ScenarioBrowser`）を1つだけ表示し、
@@ -151,7 +151,7 @@ cmake --build --preset windows-debug
 ### GSView（`GSView/`）— Gaussian Splatting スタンドアロン ImGui + Vulkan アプリ
 
 `GSViewApp : VkAppBase` 直下。**`GSView` 名前空間**。3 モード: `SortBased`（ソート point-sprite、`PointRenderer` の gs_splat）・`PBVR3DExperimental`（3D Gaussian → 世界空間パーティクル、Phase 4 で 3 方式）・`GaussianPoint`（GPS 準拠の画面空間確率的不透明点、Phase 2）。`PBVR3DExperimental` と `GaussianPoint` は `GaussianPointRenderer` の compute render graph を共有する。
-`docs/todo/PLAN_gsview_gaussian_point_pbvr.md` に沿って参照経路（ReferenceSplat）を今後追加予定。
+参照経路（ReferenceSplat）を今後追加予定。
 
 - `RenderMode`（`GSViewRenderer.h`）— `SortBased` / `PBVR3DExperimental` / `GaussianPoint`。シナリオコマンド `SetRenderMode` は旧名 `PBVR` を `PBVR3DExperimental` の後方互換エイリアスとして受け付ける。`GaussianPoint` は renderer 初期化失敗時に理由付きで拒否。
 - `GSView/reference/GSParticleGenerator`（`GSView::reference`）— opacity 比例の 3D 粒子化の CPU 参照実装。**描画経路では未使用**。`PointCloudTest`（`GSParticleGeneratorTest`）が粒子数式と決定性を固定する。

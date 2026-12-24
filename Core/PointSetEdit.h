@@ -12,7 +12,7 @@
 namespace Phantom {
 	namespace PC {
 
-		/// @brief Editing of a PointSet by a selection (docs/todo/PLAN_phantomstudio_pointcloud.md Phase 3). A selection is a sorted
+		/// @brief Editing of a PointSet by a selection. A selection is a sorted
 		/// list of distinct point indices. Every operation returns a NEW PointSet and leaves its input alone, because a PointSet is
 		/// shared and immutable once it is in a scene; the caller installs the result (one undo step) and decides the new selection.
 		/// An empty selection changes nothing: the operations return the input's points unchanged.

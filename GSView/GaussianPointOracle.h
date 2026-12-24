@@ -1,8 +1,7 @@
 ﻿#pragma once
 
 // -----------------------------------------------------------------------------
-// GaussianPointOracle -- CPU rendering + image metrics for verification
-// (docs/todo/PLAN_gsview_gaussian_point_pbvr.md Phase 6).
+// GaussianPointOracle -- CPU rendering + image metrics for verification.
 //
 // Two renderers over the same analytic scene:
 //   renderAnalytic()   -- the ground truth: per-pixel expected coverage-composited

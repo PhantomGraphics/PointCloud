@@ -11,8 +11,7 @@
 
 namespace Phantom::VPC {
 
-// The single shared "Control" window
-// (docs/todo/PLAN_pointcloudview_gui_restructuring.md section 3/4).
+// The single shared "Control" window.
 //
 // Holds one active ControlPage, a page<->panel table, an optional common status
 // area drawn above every page, and renders the selected page's embedded panel.

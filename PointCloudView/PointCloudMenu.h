@@ -10,8 +10,8 @@ class ProcessPanel;
 
 // Draws the "PointCloud" main-menu category. It only selects a ControlPage (and,
 // for algorithm entries, a ProcessId on the Processing page) -- it never touches
-// the World or creates a panel
-// (docs/todo/PLAN_pointcloudview_gui_restructuring.md section 4). Call
+// the World or creates a panel.
+// Call
 // onImGuiMenuBar() inside an ImGui::BeginMainMenuBar() scope.
 class PointCloudMenu {
 public:

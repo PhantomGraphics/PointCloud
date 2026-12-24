@@ -86,8 +86,8 @@ if(PHANTOM_GTEST_FOUND)
         # CPU reference for the PBVR3DExperimental particle generation (not on any
         # render path -- see the file header). Pinned by GSParticleGeneratorTest.cpp.
         ${POINTCLOUD_ROOT}/GSView/reference/GSParticleGenerator.cpp
-        # Pure CPU maths + coverage oracle for the Gaussian-Point research paths
-        # (docs/todo/PLAN_gsview_gaussian_point_pbvr.md Phase 1). Pinned by
+        # Pure CPU maths + coverage oracle for the Gaussian-Point research paths.
+        # Pinned by
         # GaussianPointMathTest.cpp; will also back the GPU shaders later.
         ${POINTCLOUD_ROOT}/GSView/GaussianPointMath.cpp
         # CPU renderers + image metrics for GPU-vs-oracle verification (Phase 6).
@@ -203,7 +203,7 @@ phantom_add_runtime_shaders(PointCloudView
 # viewer. Reuses PointCloudCore/PointRendererCore/VkAppBaseCore/VkRendererCore.
 # The SortBased path uses PointRenderer's gs_splat pipeline; the GaussianPoint
 # and PBVR3DExperimental paths are GSView's own compute render graph
-# (GaussianPointRenderer + gps_*.comp, docs/todo/PLAN_gsview_gaussian_point_pbvr.md).
+# (GaussianPointRenderer + gps_*.comp).
 # ---------------------------------------------------------------------------
 
 add_executable(GSView

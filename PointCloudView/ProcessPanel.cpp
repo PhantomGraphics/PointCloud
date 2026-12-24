@@ -59,7 +59,7 @@ void ProcessPanel::drawContents()
 
     // The page always opens; when a precondition is missing we show why and
     // grey the whole panel (its Run button included) rather than let it fail
-    // silently (docs/todo/PLAN_pointcloudview_gui_restructuring.md section 3).
+    // silently.
     const std::string reason = blockReason();
     if (!reason.empty()) {
         ImGui::PushStyleColor(ImGuiCol_Text, ImVec4(1.0f, 0.6f, 0.3f, 1.0f));

@@ -253,11 +253,11 @@ std::string GSViewCommandDispatcher::route(const std::string& cmd)
     if (name == "GetGpLodFrameBudget")    return cmdGetGpLodFrameBudget();
     if (name == "GetPbvrZoom") return renderer_ ? "Val:" + std::to_string(renderer_->getGaussianPointParams().pbvrZoomRecalibration) : "Error:renderer not available";
     if (name == "GetGpCompactFallback") return renderer_ ? "Val:" + std::to_string(renderer_->getGaussianPointStats().compactFallback) : "Error:renderer not available";
-    // Pbvr3d particle-bank reuse (PLAN_pbvr_gps_ensemble_lod.md Phase 4).
+    // Pbvr3d particle-bank reuse.
     if (name == "GetPbvrBankReuse") return renderer_ ? "Val:" + std::to_string(renderer_->getGaussianPointParams().pbvrBankReuse) : "Error:renderer not available";
     if (name == "GetGpBankReused") return renderer_ ? "Val:" + std::to_string(renderer_->getGaussianPointStats().bankReused) : "Error:renderer not available";
     if (name == "GetGpBankReuseStats") return cmdGetGpBankReuseStats();
-    // Extinction/ViewConditioned density clamp (PLAN_pbvr_gps_ensemble_lod.md Phase 0).
+    // Extinction/ViewConditioned density clamp.
     if (name == "GetPbvrDensityClamp") return renderer_ ? "Val:" + std::to_string(renderer_->getGaussianPointParams().pbvrDensityClamp) : "Error:renderer not available";
     if (name == "SetPbvrZoom" || name == "SetGpCompact" || name == "SetPbvrBankReuse" || name == "SetPbvrDensityClamp") {
         if (!renderer_) return "Error:renderer not available";
@@ -274,7 +274,7 @@ std::string GSViewCommandDispatcher::route(const std::string& cmd)
     // Measurement-only splat-cost breakdown (PLAN_footprint_aware_density_calibration.md
     // Phase 0). 0 = normal; 1 = skip atomics; 2 = cheap radius; 3 = both. Renders a
     // deliberately wrong image -- never use in a correctness scenario.
-    // Footprint calibration (PLAN_footprint_aware_density_calibration.md Phase 3).
+    // Footprint calibration.
     if (name == "GetPbvrFootprintCalibration") return renderer_ ? "Val:" + std::to_string(renderer_->getGaussianPointParams().pbvrFootprintCalibration) : "Error:renderer not available";
     if (name == "GetPbvrRadialCorrection") return renderer_ ? "Val:" + std::to_string(renderer_->getGaussianPointParams().pbvrRadialCorrection) : "Error:renderer not available";
     if (name == "GetPbvrCentreDepth") return renderer_ ? "Val:" + std::to_string(renderer_->getGaussianPointParams().pbvrCentreDepth) : "Error:renderer not available";
@@ -299,7 +299,7 @@ std::string GSViewCommandDispatcher::route(const std::string& cmd)
         renderer_->setGaussianPointParams(p);
         return "OK";
     }
-    // Variable-footprint GPS points (PLAN_footprint_aware_density_calibration.md Phase 4).
+    // Variable-footprint GPS points.
     if (name == "GetGpPointFootprint") return renderer_ ? "Val:" + std::to_string(renderer_->getGaussianPointParams().gpPointFootprint) : "Error:renderer not available";
     if (name == "GetGpAdaptiveFootprint") return renderer_ ? "Kappa:" + fmtF(renderer_->getGaussianPointParams().gpAdaptiveFootprintKappa) + ",Max:" + std::to_string(renderer_->getGaussianPointParams().gpFootprintMax) : "Error:renderer not available";
     if (name == "GetGpFootprintCompensation") return renderer_ ? "Val:" + std::to_string(renderer_->getGaussianPointParams().gpFootprintCompensate) : "Error:renderer not available";

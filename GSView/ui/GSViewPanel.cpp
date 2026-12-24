@@ -185,7 +185,7 @@ void GSViewPanel::drawControl()
 				gpChanged = true;
 			}
 		}
-		// Variable-footprint points (PLAN_footprint_aware_density_calibration.md Phase 4).
+		// Variable-footprint points.
 		gpChanged |= ImGui::SliderInt("Point Footprint (subpx)", &gp_.gpPointFootprint, 1, 8);
 		if (ImGui::IsItemHovered())
 			ImGui::SetTooltip("Each point covers an s x s subpixel block; the point count drops by s^2.\n"
