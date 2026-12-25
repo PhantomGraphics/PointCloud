@@ -57,7 +57,7 @@ phantom_add_space_core()
 phantom_add_numerics_core()
 phantom_add_file_core()
 
-file(GLOB POINTCLOUD_SOURCES ${POINTCLOUD_ROOT}/Core/*.cpp)
+file(GLOB POINTCLOUD_SOURCES CONFIGURE_DEPENDS ${POINTCLOUD_ROOT}/Core/*.cpp)
 list(FILTER POINTCLOUD_SOURCES EXCLUDE REGEX "pch\\.cpp$")
 
 add_library(PointCloudCore STATIC ${POINTCLOUD_SOURCES})
@@ -93,7 +93,7 @@ phantom_find_gtest()
 if(PHANTOM_GTEST_FOUND)
     enable_testing()
 
-    file(GLOB POINTCLOUDTEST_SOURCES ${POINTCLOUD_ROOT}/PointCloudTest/*.cpp)
+    file(GLOB POINTCLOUDTEST_SOURCES CONFIGURE_DEPENDS ${POINTCLOUD_ROOT}/PointCloudTest/*.cpp)
     list(FILTER POINTCLOUDTEST_SOURCES EXCLUDE REGEX "pch\\.cpp$")
 
     add_executable(PointCloudTest
@@ -172,7 +172,7 @@ target_compile_options(PointRendererCore PRIVATE ${PHANTOM_WARN_FLAGS})
 # this directory -- dead leftovers from before the PointRenderer extraction,
 # not referenced by PointCloudView.vcxproj's <ClCompile> list.
 
-file(GLOB POINTCLOUDVIEW_SOURCES ${POINTCLOUD_ROOT}/PointCloudView/*.cpp)
+file(GLOB POINTCLOUDVIEW_SOURCES CONFIGURE_DEPENDS ${POINTCLOUD_ROOT}/PointCloudView/*.cpp)
 list(FILTER POINTCLOUDVIEW_SOURCES EXCLUDE REGEX "VkGSPointRenderer\\.cpp$")
 list(FILTER POINTCLOUDVIEW_SOURCES EXCLUDE REGEX "VulkanPointCloudPipeline\\.cpp$")
 
