@@ -1,5 +1,5 @@
 #include "pch.h"
-#include "../Core/RANSACCylinderDetector.h"
+#include "../Core/Segmentation/RANSACCylinderDetector.h"
 
 #include <random>
 #include <vector>

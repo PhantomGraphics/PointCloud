@@ -1,9 +1,9 @@
 #include "pch.h"
 
-#include "../Core/PointSet.h"
-#include "../Core/PointSetEdit.h"
-#include "../Core/PointSetGenerate.h"
-#include "../Core/PointSetPick.h"
+#include "../Core/Data/PointSet.h"
+#include "../Core/Data/PointSetEdit.h"
+#include "../Core/Generation/PointSetGenerate.h"
+#include "../Core/Data/PointSetPick.h"
 
 #include "../../CGLib/ThirdParty/glm/glm/gtc/matrix_transform.hpp"
 

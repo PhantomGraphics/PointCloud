@@ -1,6 +1,6 @@
 #include "pch.h"
 
-#include "../Core/DensityBasedFilter.h"
+#include "../Core/Filter/DensityBasedFilter.h"
 #include "../../CGLib/Math/Core/Vector3d.h"
 
 #include <algorithm>

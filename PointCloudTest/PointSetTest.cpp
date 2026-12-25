@@ -1,9 +1,9 @@
 #include "pch.h"
 
-#include "../Core/PLYFileReader.h"
-#include "../Core/PLYFileWriter.h"
-#include "../Core/PointSet.h"
-#include "../Core/PointSetFile.h"
+#include "../Core/IO/PLYFileReader.h"
+#include "../Core/IO/PLYFileWriter.h"
+#include "../Core/Data/PointSet.h"
+#include "../Core/IO/PointSetFile.h"
 
 #include <cmath>
 #include <cstdio>

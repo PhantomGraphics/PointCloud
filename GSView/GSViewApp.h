@@ -10,7 +10,7 @@
 #include "../../CGLib/VkAppBase/ScenarioRunner/IScenarioHost.h"
 #include "../../CGLib/VkAppBase/ScenarioRunner/ScenarioBrowserPanel.h"
 #include "../../CGLib/VkAppBase/ScenarioRunner/ViewShell.h"
-#include "../Core/GSPointCloud.h"
+#include "../Core/Gaussian/GSPointCloud.h"
 
 #include <cstddef>
 #include <string>

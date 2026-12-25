@@ -1,6 +1,6 @@
 #include "GreedyProjectionMeshGeneratorView.h"
 
-#include "GreedyProjectionMeshGenerator.h"
+#include "PointCloud/Core/Surface/GreedyProjectionMeshGenerator.h"
 #include "imgui.h"
 
 namespace Phantom::VPC {

@@ -1,5 +1,5 @@
 ﻿#include "pch.h"
-#include "../Core/RANSACPlaneDetector.h"
+#include "../Core/Segmentation/RANSACPlaneDetector.h"
 
 #include <random>
 #include <vector>

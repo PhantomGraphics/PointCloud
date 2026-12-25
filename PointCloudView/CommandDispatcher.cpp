@@ -2,7 +2,7 @@
 
 #include "World.h"
 #include "PointCloudfScene.h"
-#include "PointCloudFileLoader.h"
+#include "PointCloud/Core/IO/PointCloudFileLoader.h"
 #include "PointCloudOps.h"   // every processing command now routes through Phantom::VPC::ops
 
 #include "CGLib/Math/Core/Matrix3d.h"  // DuplicateSceneTransformed

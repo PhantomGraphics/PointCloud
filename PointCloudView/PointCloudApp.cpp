@@ -1,9 +1,9 @@
 ﻿#include "PointCloudApp.h"
 
-#include "PointCloudFileLoader.h"
+#include "PointCloud/Core/IO/PointCloudFileLoader.h"
 #include "GSPointPresenter.h"
 
-#include "../Core/GSPointCloud.h"
+#include "../Core/Gaussian/GSPointCloud.h"
 #include "CGLib/File/Core/PlyStream.h"
 
 #include <algorithm>

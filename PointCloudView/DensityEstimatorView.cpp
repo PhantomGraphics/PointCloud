@@ -1,6 +1,6 @@
 #include "DensityEstimatorView.h"
 
-#include "DensityEstimator.h"
+#include "PointCloud/Core/Estimation/DensityEstimator.h"
 #include "imgui.h"
 
 #include <algorithm>

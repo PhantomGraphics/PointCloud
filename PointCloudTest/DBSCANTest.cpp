@@ -1,5 +1,5 @@
 #include "pch.h"
-#include "../Core/DBSCANClustering.h"
+#include "../Core/Segmentation/DBSCANClustering.h"
 
 using namespace Phantom::PC;
 

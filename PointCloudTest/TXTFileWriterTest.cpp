@@ -1,7 +1,7 @@
 #include "pch.h"
 
-#include "../Core/TXTFileReader.h"
-#include "../Core/TXTFileWriter.h"
+#include "../Core/IO/TXTFileReader.h"
+#include "../Core/IO/TXTFileWriter.h"
 
 #include <cstdio>
 #include <sstream>

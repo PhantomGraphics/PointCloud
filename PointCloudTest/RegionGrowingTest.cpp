@@ -1,5 +1,5 @@
 #include "pch.h"
-#include "../Core/RegionGrowing.h"
+#include "../Core/Segmentation/RegionGrowing.h"
 
 #include <algorithm>
 #include <vector>

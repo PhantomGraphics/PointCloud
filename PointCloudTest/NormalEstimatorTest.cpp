@@ -1,6 +1,6 @@
 #include "pch.h"
 
-#include "../Core/NormalEstimator.h"
+#include "../Core/Estimation/NormalEstimator.h"
 #include "../../CGLib/Math/Core/Vector3d.h"
 
 using namespace Phantom::Math;

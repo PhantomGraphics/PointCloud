@@ -31,6 +31,24 @@ cmake --build --preset windows-debug
 - `PointCloudView` は `CGLib/VulkanGraphics`・`CGLib/UIWidgets`・`CGLib/VkAppBase`・`CGLib/Renderer/VkRenderer`・`PointCloud`・`PointRenderer` に依存。
 - `GSView` は `CGLib/VulkanGraphics`・`CGLib/UIWidgets`・`CGLib/VkAppBase`・`CGLib/Volume/VolumeRenderer`・`PointRenderer`・`PointCloud` に依存。
 
+## Core のフォルダ構成
+
+`Core/` は分野別に分ける。include は `PointCloud/Core/<分野>/X.h`。以下の節に出てくるファイル名は、この表のフォルダにある。
+
+| フォルダ | 内容 |
+|---|---|
+| `Data/` | 点群コンテナ（`IPointCloud`・`PointCloud`・`ColoredPointCloud`・`PointAttributes`）、`PointSet` とその編集・ピッキング、`ProgressReporter` |
+| `IO/` | PLY・PCD・TXT の読み書き、`PointCloudFileLoader`、`PointSetFile` |
+| `Filter/` | 外れ値除去・密度フィルタ・範囲抽出・ダウンサンプリング |
+| `Estimation/` | 法線・曲率・密度・FPFH・境界の推定 |
+| `Segmentation/` | クラスタリング、領域成長、地面抽出、RANSAC |
+| `Registration/` | ICP、大域位置合わせ |
+| `Surface/` | メッシュ化・曲面・2D 凸包 / 凹包 |
+| `Generation/` | プリミティブ生成、メッシュからの点生成 |
+| `Gaussian/` | `GSPoint`・`GSPointCloud` |
+
+ソースは `Core/PointCloudCoreSources.cmake` に明示し、`CGApp/blender/PyPointCloud` も同じ一覧を使う。
+
 ## Tests
 
 ```powershell
@@ -142,7 +160,7 @@ cmake --build --preset windows-debug
 （`World& / int activeSceneId / <Params>` を取り `ProcessOutcome` 系を返す）。(2) `IProcessView` を実装したパネルを
 追加し、その関数を呼ぶ。(3) `ProcessRegistry.{h,cpp}` に `ProcessId` 定数・`processName()`・カテゴリ表エントリ・
 `makeProcessView()` の分岐を足す（メニューは自動生成される）。(4) `CommandDispatcher.cpp` に同じ関数を呼ぶ
-シナリオ用コマンドを追加する。ビルドは `PointCloud/CMakeLists.txt` の `file(GLOB)` で新規 `.cpp` を自動的に拾う。
+シナリオ用コマンドを追加する。新しい `.cpp` を `Core/` に足すときは `Core/PointCloudCoreSources.cmake` に追記する（`Core/` は GLOB しない）。
 
 **シェーダー:** `PointCloud/CMakeLists.txt` は `phantom_add_runtime_shaders()`（`../cmake/PhantomVulkanApp.cmake`）で
 `PointRenderer/shaders`・`PointCloudView/shaders`・`GSView/shaders` の GLSL を `glslc` で `.spv` 化して exe 横へ置く

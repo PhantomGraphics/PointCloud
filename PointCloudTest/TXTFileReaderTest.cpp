@@ -1,6 +1,6 @@
 #include "pch.h"
 
-#include "../Core/TXTFileReader.h"
+#include "../Core/IO/TXTFileReader.h"
 
 using namespace Phantom::Math;
 using namespace Phantom::PC;

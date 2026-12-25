@@ -1,6 +1,6 @@
 #include "pch.h"
-#include "../Core/GlobalRegistration.h"
-#include "../Core/FPFHEstimator.h"
+#include "../Core/Registration/GlobalRegistration.h"
+#include "../Core/Estimation/FPFHEstimator.h"
 
 #include <algorithm>
 #include <cmath>

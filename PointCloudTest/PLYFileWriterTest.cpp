@@ -1,8 +1,8 @@
 ﻿#include "pch.h"
 
-#include "../Core/PLYFileWriter.h"
-#include "../Core/PLYFileReader.h"
-#include "../Core/PLYFile.h"
+#include "../Core/IO/PLYFileWriter.h"
+#include "../Core/IO/PLYFileReader.h"
+#include "../Core/IO/PLYFile.h"
 
 #include <fstream>
 #include <sstream>

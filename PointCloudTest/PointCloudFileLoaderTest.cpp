@@ -1,5 +1,5 @@
 #include "pch.h"
-#include "../Core/PointCloudFileLoader.h"
+#include "../Core/IO/PointCloudFileLoader.h"
 
 #include <cstdio>
 #include <fstream>

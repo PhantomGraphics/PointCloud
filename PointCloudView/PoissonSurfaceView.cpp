@@ -1,6 +1,6 @@
 #include "PoissonSurfaceView.h"
 
-#include "PoissonSurface.h"
+#include "PointCloud/Core/Surface/PoissonSurface.h"
 #include "imgui.h"
 
 namespace Phantom::VPC {

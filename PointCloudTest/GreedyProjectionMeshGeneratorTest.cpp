@@ -1,6 +1,6 @@
 #include "pch.h"
 
-#include "../Core/GreedyProjectionMeshGenerator.h"
+#include "../Core/Surface/GreedyProjectionMeshGenerator.h"
 
 #include <algorithm>
 #include <set>

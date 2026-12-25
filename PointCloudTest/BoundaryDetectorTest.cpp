@@ -1,7 +1,7 @@
 #include "pch.h"
 #include "gtest/gtest.h"
 
-#include "../Core/BoundaryDetector.h"
+#include "../Core/Estimation/BoundaryDetector.h"
 #include "../../CGLib/Math/Core/Vector3d.h"
 
 using namespace Phantom::PC;

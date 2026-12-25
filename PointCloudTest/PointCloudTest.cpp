@@ -1,6 +1,6 @@
 #include "pch.h"
 
-#include "../Core/PointAttributes.h"
+#include "../Core/Data/PointAttributes.h"
 
 using namespace Phantom::Math;
 using namespace Phantom::PC;

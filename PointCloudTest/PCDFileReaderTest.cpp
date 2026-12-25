@@ -1,8 +1,8 @@
 #include "pch.h"
 
-#include "../Core/PCDFileReader.h"
-#include "../Core/PCDFileWriter.h"
-#include "../Core/PCDFile.h"
+#include "../Core/IO/PCDFileReader.h"
+#include "../Core/IO/PCDFileWriter.h"
+#include "../Core/IO/PCDFile.h"
 
 #include <fstream>
 #include <cstdio>

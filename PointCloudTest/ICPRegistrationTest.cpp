@@ -1,5 +1,5 @@
 #include "pch.h"
-#include "../Core/ICPRegistration.h"
+#include "../Core/Registration/ICPRegistration.h"
 
 #include <algorithm>
 #include <cmath>

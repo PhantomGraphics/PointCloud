@@ -1,6 +1,6 @@
 #include "pch.h"
 
-#include "../Core/PoissonSurface.h"
+#include "../Core/Surface/PoissonSurface.h"
 
 #include <random>
 

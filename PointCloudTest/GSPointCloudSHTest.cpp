@@ -2,7 +2,7 @@
 
 // Phase 3 of docs/todo/PLAN_gsview_gaussian_point_pbvr.md: standard-PLY loading
 // of the f_rest_* spherical-harmonics coefficients.
-#include "../Core/GSPointCloud.h"
+#include "../Core/Gaussian/GSPointCloud.h"
 
 #include <cstdint>
 #include <fstream>

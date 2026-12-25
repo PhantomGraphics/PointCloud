@@ -1,6 +1,6 @@
 #include "pch.h"
 
-#include "../Core/RadiusOutlierFilter.h"
+#include "../Core/Filter/RadiusOutlierFilter.h"
 #include "../../CGLib/Math/Core/Vector3d.h"
 
 using namespace Phantom::Math;

@@ -1,6 +1,6 @@
 #include "pch.h"
 
-#include "../Core/GSPointCloud.h"
+#include "../Core/Gaussian/GSPointCloud.h"
 
 #include <array>
 #include <cmath>

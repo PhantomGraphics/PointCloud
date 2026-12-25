@@ -57,10 +57,12 @@ phantom_add_space_core()
 phantom_add_numerics_core()
 phantom_add_file_core()
 
-file(GLOB POINTCLOUD_SOURCES CONFIGURE_DEPENDS ${POINTCLOUD_ROOT}/Core/*.cpp)
-list(FILTER POINTCLOUD_SOURCES EXCLUDE REGEX "pch\\.cpp$")
+# Core/ is split by field (Data, IO, Filter, Estimation, Segmentation, Registration, Surface,
+# Generation, Gaussian); its sources are registered explicitly in one list.
+include(${POINTCLOUD_ROOT}/Core/PointCloudCoreSources.cmake)
 
-add_library(PointCloudCore STATIC ${POINTCLOUD_SOURCES})
+add_library(PointCloudCore STATIC)
+target_sources(PointCloudCore PRIVATE ${POINTCLOUD_CORE_SOURCES})
 target_include_directories(PointCloudCore PUBLIC ${REPO_ROOT})
 target_link_libraries(PointCloudCore PUBLIC MathCore SpaceCore NumericsCore PRIVATE FileCore)
 
@@ -179,7 +181,6 @@ list(FILTER POINTCLOUDVIEW_SOURCES EXCLUDE REGEX "VulkanPointCloudPipeline\\.cpp
 add_executable(PointCloudView ${POINTCLOUDVIEW_SOURCES})
 target_include_directories(PointCloudView PRIVATE
     ${CGLIB_ROOT}/UIWidgets
-    ${POINTCLOUD_ROOT}/Core
 )
 target_link_libraries(PointCloudView PRIVATE
     PointCloudCore
@@ -227,7 +228,6 @@ add_executable(GSView
 target_include_directories(GSView PRIVATE
     ${CGLIB_ROOT}/UIWidgets
     ${POINTCLOUD_ROOT}/PointRenderer/include
-    ${POINTCLOUD_ROOT}/Core
 )
 target_link_libraries(GSView PRIVATE
     PointCloudCore

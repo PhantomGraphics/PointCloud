@@ -1,7 +1,7 @@
 ﻿#include "pch.h"
 
-#include "../Core/PCDFileWriter.h"
-#include "../Core/PCDFile.h"
+#include "../Core/IO/PCDFileWriter.h"
+#include "../Core/IO/PCDFile.h"
 
 #include <fstream>
 #include <sstream>

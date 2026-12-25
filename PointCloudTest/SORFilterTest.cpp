@@ -1,6 +1,6 @@
 #include "pch.h"
 
-#include "../Core/SORFilter.h"
+#include "../Core/Filter/SORFilter.h"
 #include "../../CGLib/Math/Core/Vector3d.h"
 
 using namespace Phantom::Math;

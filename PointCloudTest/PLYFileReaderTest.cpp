@@ -1,6 +1,6 @@
 ﻿#include "pch.h"
 
-#include "../Core/PLYFileReader.h"
+#include "../Core/IO/PLYFileReader.h"
 
 #include <fstream>
 #include <cstdio>

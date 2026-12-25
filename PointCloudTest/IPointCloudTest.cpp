@@ -1,8 +1,8 @@
 #include "pch.h"
 
-#include "../Core/PointCloud.h"
-#include "../Core/ColoredPointCloud.h"
-#include "../Core/NormalEstimator.h"
+#include "../Core/Data/PointCloud.h"
+#include "../Core/Data/ColoredPointCloud.h"
+#include "../Core/Estimation/NormalEstimator.h"
 #include <limits>
 #include <type_traits>
 

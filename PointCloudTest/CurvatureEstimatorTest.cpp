@@ -1,7 +1,7 @@
 #include "pch.h"
 #include "gtest/gtest.h"
 
-#include "../Core/CurvatureEstimator.h"
+#include "../Core/Estimation/CurvatureEstimator.h"
 #include "../../CGLib/Math/Core/Vector3d.h"
 
 #include <cmath>

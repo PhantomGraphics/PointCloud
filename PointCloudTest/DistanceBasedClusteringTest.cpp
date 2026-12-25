@@ -1,5 +1,5 @@
 #include "pch.h"
-#include "../Core/DistanceBasedClustering.h"
+#include "../Core/Segmentation/DistanceBasedClustering.h"
 
 using namespace Phantom::PC;
 
