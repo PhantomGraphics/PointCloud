@@ -61,7 +61,7 @@ file(GLOB POINTCLOUD_SOURCES CONFIGURE_DEPENDS ${POINTCLOUD_ROOT}/Core/*.cpp)
 list(FILTER POINTCLOUD_SOURCES EXCLUDE REGEX "pch\\.cpp$")
 
 add_library(PointCloudCore STATIC ${POINTCLOUD_SOURCES})
-target_include_directories(PointCloudCore PRIVATE ${REPO_ROOT})
+target_include_directories(PointCloudCore PUBLIC ${REPO_ROOT})
 target_link_libraries(PointCloudCore PUBLIC MathCore SpaceCore NumericsCore PRIVATE FileCore)
 
 find_package(OpenMP)
