@@ -61,6 +61,8 @@ cmake --build --preset windows-debug
 
 183 テストケース（約 31 ファイル）。フィルタ/クラスタリング（`DensityBasedFilterTest`/`DBSCANTest`/`DistanceBasedClusteringTest`/`GroundExtractorTest`/`RegionGrowingTest`）、推定（`NormalEstimatorTest`/`CurvatureEstimatorTest`/`DensityEstimatorTest`/`FPFHEstimatorTest`/`BoundaryDetectorTest`）、検出（`RANSACPlaneDetectorTest`/`RANSACCylinderDetectorTest`/`RANSACSphereDetectorTest`/`RANSACConeDetectorTest`）、レジストレーション（`ICPRegistrationTest`/`GlobalRegistrationTest`）、メッシュ化/サーフェス（`GreedyProjectionMeshGeneratorTest`/`PoissonSurfaceTest`/`MLSSurfaceTest`/`ConvexHull2dTest`/`ConcaveHull2dTest`）、ファイル I/O（`PLYFileReaderTest`/`PLYFileWriterTest`/`PCDFileReaderTest`/`PCDFileWriterTest`/`TXTFileReaderTest`/`TXTFileWriterTest`/`PointCloudFileLoaderTest`）、GS（`GSPointCloudTest`）で構成される。近傍探索（k-NN/最近傍）は `Phantom::Space::KDTree` を各アルゴリズムが直接使用し、そのテストは `CGLib/Space/SpaceTest/KDTreeTest.cpp` 側にある。
 
+テストが書き出すファイルは、`PointCloudTest/TempWorkingDirectory.cpp` がプロセスごとの一時ディレクトリをカレントディレクトリにするため、実行した場所には残らない。テストではファイル名だけの相対パスを使ってよい。
+
 ### シナリオテスト（PointCloudView）
 
 ```powershell
