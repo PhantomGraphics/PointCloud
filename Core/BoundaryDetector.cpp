@@ -69,11 +69,14 @@ void BoundaryDetector::estimate(const double searchRadius, const float angleThre
 	for (const auto& p : positions) spaceHash.add(p);
 
 	const int n = static_cast<int>(positions.size());
+	// std::vector<bool> packs neighbouring points into one word, so the threads write bytes.
+	std::vector<char> flags(positions.size(), 0);
 #pragma omp parallel for
 	for (int i = 0; i < n; ++i) {
 		const auto indices = spaceHash.findNeighborIndices(i);
-		boundaryFlags[static_cast<size_t>(i)] = ::isBoundaryPoint(positions, normals, static_cast<size_t>(i), indices, angleThresholdRad);
+		flags[static_cast<size_t>(i)] = ::isBoundaryPoint(positions, normals, static_cast<size_t>(i), indices, angleThresholdRad);
 	}
+	boundaryFlags.assign(flags.begin(), flags.end());
 }
 
 void BoundaryDetector::estimateKNN(const size_t k, const float angleThresholdRad)
@@ -88,6 +91,8 @@ void BoundaryDetector::estimateKNN(const size_t k, const float angleThresholdRad
 	tree.build(positions);
 
 	const int n = static_cast<int>(positions.size());
+	// std::vector<bool> packs neighbouring points into one word, so the threads write bytes.
+	std::vector<char> flags(positions.size(), 0);
 #pragma omp parallel for
 	for (int i = 0; i < n; ++i) {
 		// +1 since the query point itself is typically returned as its own nearest neighbor.
@@ -95,6 +100,7 @@ void BoundaryDetector::estimateKNN(const size_t k, const float angleThresholdRad
 		indices.erase(std::remove(indices.begin(), indices.end(), i), indices.end());
 		if (indices.size() > k) indices.resize(k);
 
-		boundaryFlags[static_cast<size_t>(i)] = ::isBoundaryPoint(positions, normals, static_cast<size_t>(i), indices, angleThresholdRad);
+		flags[static_cast<size_t>(i)] = ::isBoundaryPoint(positions, normals, static_cast<size_t>(i), indices, angleThresholdRad);
 	}
+	boundaryFlags.assign(flags.begin(), flags.end());
 }
